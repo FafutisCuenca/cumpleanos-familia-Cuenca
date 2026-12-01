@@ -3184,23 +3184,33 @@ para todos.
 
 
 // ============================================================
-// INICIALIZAR BOTÓN DEL MENSAJE MENSUAL
+// INICIALIZAR MENSAJE MENSUAL
 // ============================================================
 
 function inicializarMensajeDelMes() {
 
     const boton = document.getElementById("btnMensajeDelMes");
+    const botonEnviar = document.getElementById("btnEnviarMensajeMes");
+    const botonCerrar = document.getElementById("btnCerrarMensajeMes");
 
-    if (!boton) return;
+    if (boton) {
+        boton.addEventListener("click", mostrarMensajeDelMes);
+    }
 
-    boton.addEventListener("click", enviarMensajeDelMes);
+    if (botonEnviar) {
+        botonEnviar.addEventListener("click", enviarMensajeDelMes);
+    }
+
+    if (botonCerrar) {
+        botonCerrar.addEventListener("click", cerrarMensajeDelMes);
+    }
 
     actualizarBotonMensajeDelMes();
 }
 
 
 // ============================================================
-// ACTUALIZAR TEXTO DEL BOTÓN SEGÚN EL MES
+// ACTUALIZAR BOTÓN SEGÚN EL MES DEL CALENDARIO
 // ============================================================
 
 function actualizarBotonMensajeDelMes() {
@@ -3212,29 +3222,114 @@ function actualizarBotonMensajeDelMes() {
     const mes = fechaCalendario.getMonth();
 
     boton.textContent =
-        `💌 Enviar mensaje de ${nombresMeses[mes]}`;
+        `💌 Preparar mensaje de ${nombresMeses[mes]}`;
+
+    // Si cambiamos de mes, cerrar el panel anterior.
+    cerrarMensajeDelMes();
 }
 
 
 // ============================================================
-// PREPARAR MENSAJE MENSUAL PARA WHATSAPP
+// MOSTRAR MENSAJE MENSUAL PARA REVISIÓN Y EDICIÓN
 // ============================================================
 
-function enviarMensajeDelMes() {
+function mostrarMensajeDelMes() {
 
     const mes = fechaCalendario.getMonth();
 
     const mensaje = mensajesDelMes[mes];
 
-    if (!mensaje) {
-        console.error("No se encontró el mensaje del mes.");
+    const panel = document.getElementById("panelMensajeDelMes");
+    const textarea = document.getElementById("textoMensajeDelMes");
+    const titulo = document.getElementById("tituloMensajeDelMes");
+
+    if (!panel || !textarea || !titulo) {
+
+        console.error(
+            "No se encontraron los elementos del panel del mensaje mensual. Revisa el HTML."
+        );
+
+        alert(
+            "No se pudo mostrar el mensaje. Es necesario agregar el panel de edición en index.html."
+        );
+
         return;
     }
 
+    if (!mensaje) {
+
+        alert("No se encontró el mensaje correspondiente a este mes.");
+
+        return;
+    }
+
+    // Título dinámico.
+    titulo.textContent =
+        `💌 Mensaje de ${nombresMeses[mes]} para la Familia Cuenca`;
+
+    // Cargar el mensaje en el área editable.
+    textarea.value = mensaje;
+
+    // Mostrar el panel.
+    panel.hidden = false;
+
+    // Desplazarse hasta el panel.
+    panel.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    textarea.focus();
+}
+
+
+// ============================================================
+// ENVIAR MENSAJE MENSUAL A WHATSAPP
+// ============================================================
+
+function enviarMensajeDelMes() {
+
+    const textarea =
+        document.getElementById("textoMensajeDelMes");
+
+    if (!textarea) return;
+
+    // Obtener el texto que el usuario haya editado.
+    const mensaje = textarea.value.trim();
+
+    if (!mensaje) {
+
+        alert("El mensaje está vacío. Escribe algo antes de compartirlo.");
+
+        textarea.focus();
+
+        return;
+    }
+
+    // Preparar el mensaje de WhatsApp.
     const url =
         "https://wa.me/?text=" + encodeURIComponent(mensaje);
 
-    window.open(url, "_blank", "noopener,noreferrer");
+    // Abrir WhatsApp sin salir del portal.
+    window.open(
+        url,
+        "_blank",
+        "noopener,noreferrer"
+    );
 }
 
+
+// ============================================================
+// CERRAR PANEL DEL MENSAJE MENSUAL
+// ============================================================
+
+function cerrarMensajeDelMes() {
+
+    const panel =
+        document.getElementById("panelMensajeDelMes");
+
+    if (panel) {
+        panel.hidden = true;
+    }
+}
 
