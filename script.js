@@ -3055,4 +3055,183 @@ function limpiarListaCumpleanos() {
     });
 }
 
+// ============================================================
+// MENSAJE MENSUAL — FAMILIA CUENCA
+// ============================================================
+
+const mensajesDelMes = {
+
+    0: `🎉 ¡Bienvenido, enero!
+
+Que este nuevo año llegue lleno de esperanza,
+salud, alegría y nuevas oportunidades.
+
+Que nunca nos falten los motivos para reunirnos,
+apoyarnos y disfrutar de nuestra familia.
+
+¡Un abrazo para todos!
+Con cariño, Familia Cuenca ❤️`,
+
+    1: `❤️ ¡Feliz febrero, Familia Cuenca!
+
+Que el cariño, la amistad y el amor
+estén presentes en nuestros hogares.
+
+Recordemos que la familia es uno de los
+regalos más importantes de la vida.
+
+¡Un abrazo con mucho cariño! ❤️`,
+
+    2: `🌷 ¡Feliz marzo, Familia Cuenca!
+
+Que este mes nos encuentre unidos,
+con nuevos proyectos, entusiasmo
+y muchas razones para compartir.
+
+¡Que nunca se pierda la alegría
+de ser parte de esta gran familia!`,
+
+    3: `🌼 ¡Bienvenido abril!
+
+Que la alegría y la renovación de esta temporada
+nos inspiren a disfrutar cada momento,
+a fortalecer nuestros lazos y a compartir
+más momentos en familia.
+
+¡Un abrazo para todos!`,
+
+    4: `❤️ ¡Feliz mayo, Familia Cuenca!
+
+Un mes para reconocer el cariño,
+la entrega y el amor que nos une.
+
+Que siempre tengamos tiempo para abrazarnos,
+agradecernos y demostrar cuánto nos queremos.
+
+¡Con mucho cariño!`,
+
+    5: `☀️ ¡Feliz junio, Familia Cuenca!
+
+Llegamos a la mitad del año.
+Es un buen momento para agradecer lo vivido,
+disfrutar el presente y seguir compartiendo
+buenos momentos con nuestros seres queridos.
+
+¡Un abrazo familiar!`,
+
+    6: `🏖️ ¡Feliz julio, Familia Cuenca!
+
+Que este verano nos regale descanso,
+alegría, buenos viajes y momentos inolvidables.
+
+Y que, estemos donde estemos,
+siempre encontremos motivos para estar cerca.
+
+¡Disfruten mucho!`,
+
+    7: `❤️ ¡Feliz agosto, Familia Cuenca!
+
+Nuestras raíces, nuestras historias
+y nuestras tradiciones son parte de lo que somos.
+
+Que sigamos conservando los recuerdos
+y construyendo nuevas historias juntos.
+
+¡Un abrazo para todos!`,
+
+    8: `🇲🇽 ¡Feliz septiembre, Familia Cuenca!
+
+Un mes para celebrar nuestras raíces,
+nuestra identidad y el orgullo de pertenecer
+a esta gran familia.
+
+¡Que viva México y que viva la Familia Cuenca!`,
+
+    9: `🍂 ¡Feliz octubre, Familia Cuenca!
+
+Que este mes nos traiga buenos momentos,
+tradiciones, convivencia y muchas sonrisas.
+
+Sigamos haciendo de nuestra familia
+un lugar de cariño y unión.
+
+¡Un abrazo para todos!`,
+
+    10: `🍁 ¡Feliz noviembre, Familia Cuenca!
+
+Un mes para agradecer, recordar
+y valorar a quienes forman parte de nuestra historia.
+
+Que el cariño y los recuerdos
+siempre nos mantengan unidos.
+
+Con mucho afecto ❤️`,
+
+    11: `🎄 ¡Feliz diciembre, Familia Cuenca!
+
+Que la Navidad llene nuestros hogares
+de paz, amor y esperanza.
+
+Que el Año Nuevo llegue con salud,
+bendiciones y nuevas oportunidades
+para todos.
+
+¡Felices fiestas y un fuerte abrazo! ❤️🎉`
+};
+
+
+// ============================================================
+// INICIALIZAR BOTÓN DEL MENSAJE MENSUAL
+// ============================================================
+
+function inicializarMensajeDelMes() {
+
+    const boton = document.getElementById("btnMensajeDelMes");
+
+    if (!boton) return;
+
+    boton.addEventListener("click", enviarMensajeDelMes);
+
+    actualizarBotonMensajeDelMes();
+}
+
+
+// ============================================================
+// ACTUALIZAR TEXTO DEL BOTÓN SEGÚN EL MES
+// ============================================================
+
+function actualizarBotonMensajeDelMes() {
+
+    const boton = document.getElementById("btnMensajeDelMes");
+
+    if (!boton) return;
+
+    const mes = fechaCalendario.getMonth();
+
+    boton.textContent =
+        `💌 Enviar mensaje de ${nombresMeses[mes]}`;
+}
+
+
+// ============================================================
+// PREPARAR MENSAJE MENSUAL PARA WHATSAPP
+// ============================================================
+
+function enviarMensajeDelMes() {
+
+    const mes = fechaCalendario.getMonth();
+
+    const mensaje = mensajesDelMes[mes];
+
+    if (!mensaje) {
+        console.error("No se encontró el mensaje del mes.");
+        return;
+    }
+
+    const url =
+        "https://wa.me/?text=" + encodeURIComponent(mensaje);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+}
+
 
