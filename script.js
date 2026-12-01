@@ -62,6 +62,7 @@ function iniciarCalendario() {
 
     cargarCumpleaños();
 
+    inicializarMensajeDelMes();
 }
 
 
@@ -163,6 +164,7 @@ function cargarCumpleaños() {
             mostrarEstadisticas();
 
             inicializarListaCumpleanos();
+
 
             // ====================================================
             // CONSOLA - INEGI CUENCA
@@ -497,7 +499,8 @@ function mostrarCalendario() {
     titulo.textContent =
         `${nombresMeses[mes]} ${año}`;
 
-
+    actualizarBotonMensajeDelMes();
+    
     // ========================================================
     // PRIMER DÍA
     // ========================================================
